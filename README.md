@@ -1,0 +1,9 @@
+# Saucer Down
+
+Experimental game with physics and buttons, possibly an incremental game, and an idler also.
+
+Keep a flying saucer escaping a gravity well by pressing Thrust, Spin, Attitude buttons etc (TBD)
+
+All placeholder graphics for now.
+
+Basic prototype only
