@@ -1,11 +1,17 @@
-[gd_scene load_steps=2 format=3 uid="uid://c3hd0p5sjsagl"]
+[gd_scene load_steps=3 format=3 uid="uid://c3hd0p5sjsagl"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_cxggg"]
 bg_color = Color(0.29344246, 0.41663796, 0.92791, 1)
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_h8ea6"]
+bg_color = Color(0, 0.8862745, 0.37254903, 1)
+
 [node name="spin_button" type="Button" groups=["spin_button"]]
 offset_right = 316.0
 offset_bottom = 176.0
+theme_override_colors/font_pressed_color = Color(0.6600819, 0.00032979192, 0.6615368, 1)
 theme_override_font_sizes/font_size = 72
 theme_override_styles/normal = SubResource("StyleBoxFlat_cxggg")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_h8ea6")
+action_mode = 0
 text = "SPIN"
