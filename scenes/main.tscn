@@ -1,0 +1,39 @@
+[gd_scene load_steps=6 format=3 uid="uid://djwduku1q7t5j"]
+
+[ext_resource type="PackedScene" uid="uid://dwiq510x637fw" path="res://scenes/saucer.tscn" id="1_o5qli"]
+[ext_resource type="PackedScene" uid="uid://c3hd0p5sjsagl" path="res://scenes/spin_button.tscn" id="2_0wfyh"]
+[ext_resource type="PackedScene" uid="uid://7n86saiyii1k" path="res://scenes/thrust_button.tscn" id="3_sugp2"]
+[ext_resource type="PackedScene" uid="uid://bjxjmrltfkq3f" path="res://scenes/game_over_zone.tscn" id="4_jyhfs"]
+[ext_resource type="AudioStream" uid="uid://dbf603423bm33" path="res://assets/epic.mp3" id="5_tbgi4"]
+
+[node name="Main" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="saucer" parent="." instance=ExtResource("1_o5qli")]
+position = Vector2(147, 316)
+scale = Vector2(0.32166418, 0.40661332)
+
+[node name="spin_button" parent="." instance=ExtResource("2_0wfyh")]
+layout_mode = 0
+offset_left = 267.0
+offset_top = 921.0
+offset_right = 623.0
+offset_bottom = 1118.0
+
+[node name="thrust_button" parent="." instance=ExtResource("3_sugp2")]
+layout_mode = 0
+offset_left = 267.0
+offset_top = 725.0
+offset_right = 626.0
+offset_bottom = 901.0
+
+[node name="game_over_zone" parent="." instance=ExtResource("4_jyhfs")]
+position = Vector2(-21, 1136)
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("5_tbgi4")

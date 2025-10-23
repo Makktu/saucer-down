@@ -1,0 +1,11 @@
+[gd_scene load_steps=2 format=3 uid="uid://c3hd0p5sjsagl"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_cxggg"]
+bg_color = Color(0.29344246, 0.41663796, 0.92791, 1)
+
+[node name="spin_button" type="Button" groups=["spin_button"]]
+offset_right = 316.0
+offset_bottom = 176.0
+theme_override_font_sizes/font_size = 72
+theme_override_styles/normal = SubResource("StyleBoxFlat_cxggg")
+text = "SPIN"

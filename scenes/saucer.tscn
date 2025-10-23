@@ -1,0 +1,18 @@
+[gd_scene load_steps=4 format=3 uid="uid://dwiq510x637fw"]
+
+[ext_resource type="Texture2D" uid="uid://duw50j0ywflun" path="res://icon.svg" id="1_cs5ib"]
+[ext_resource type="Script" uid="uid://biacd3e8alb12" path="res://scripts/saucer.gd" id="2_4w5fi"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_cs5ib"]
+size = Vector2(111, 114)
+
+[node name="saucer" type="CharacterBody2D" groups=["saucer"]]
+motion_mode = 1
+script = ExtResource("2_4w5fi")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("1_cs5ib")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(-0.5, -1)
+shape = SubResource("RectangleShape2D_cs5ib")

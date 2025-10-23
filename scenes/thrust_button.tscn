@@ -1,0 +1,11 @@
+[gd_scene load_steps=2 format=3 uid="uid://7n86saiyii1k"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_uxg62"]
+bg_color = Color(0.88877803, 0, 0.11434654, 1)
+
+[node name="thrust_button" type="Button" groups=["thrust_button"]]
+offset_right = 316.0
+offset_bottom = 176.0
+theme_override_font_sizes/font_size = 72
+theme_override_styles/normal = SubResource("StyleBoxFlat_uxg62")
+text = "THRUST"
