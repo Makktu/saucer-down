@@ -18,22 +18,23 @@ grow_vertical = 2
 position = Vector2(147, 316)
 scale = Vector2(0.32166418, 0.40661332)
 
-[node name="spin_button" parent="." instance=ExtResource("2_0wfyh")]
-layout_mode = 0
-offset_left = 267.0
-offset_top = 921.0
-offset_right = 623.0
-offset_bottom = 1118.0
-
-[node name="thrust_button" parent="." instance=ExtResource("3_sugp2")]
-layout_mode = 0
-offset_left = 267.0
-offset_top = 725.0
-offset_right = 626.0
-offset_bottom = 901.0
-
 [node name="game_over_zone" parent="." instance=ExtResource("4_jyhfs")]
-position = Vector2(-21, 1136)
+position = Vector2(7, 966)
+scale = Vector2(1.7668891, 1.1589414)
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
 stream = ExtResource("5_tbgi4")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="spin_button" parent="CanvasLayer" instance=ExtResource("2_0wfyh")]
+offset_left = 323.0
+offset_top = 980.0
+offset_right = 639.0
+offset_bottom = 1144.0
+
+[node name="thrust_button" parent="CanvasLayer" instance=ExtResource("3_sugp2")]
+offset_left = 5.0
+offset_top = 980.0
+offset_right = 321.0
+offset_bottom = 1144.0

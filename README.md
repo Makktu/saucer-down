@@ -7,3 +7,7 @@ Keep a flying saucer escaping a gravity well by pressing Thrust, Spin, Attitude 
 All placeholder graphics for now.
 
 Basic prototype only
+
+Day 2
+
+Complex interactions of physics. Camera also fiddly.
