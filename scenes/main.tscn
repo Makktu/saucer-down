@@ -1,10 +1,11 @@
-[gd_scene load_steps=6 format=3 uid="uid://djwduku1q7t5j"]
+[gd_scene load_steps=7 format=3 uid="uid://djwduku1q7t5j"]
 
 [ext_resource type="PackedScene" uid="uid://dwiq510x637fw" path="res://scenes/saucer.tscn" id="1_o5qli"]
 [ext_resource type="PackedScene" uid="uid://c3hd0p5sjsagl" path="res://scenes/spin_button.tscn" id="2_0wfyh"]
 [ext_resource type="PackedScene" uid="uid://7n86saiyii1k" path="res://scenes/thrust_button.tscn" id="3_sugp2"]
 [ext_resource type="PackedScene" uid="uid://bjxjmrltfkq3f" path="res://scenes/game_over_zone.tscn" id="4_jyhfs"]
 [ext_resource type="AudioStream" uid="uid://dbf603423bm33" path="res://assets/epic.mp3" id="5_tbgi4"]
+[ext_resource type="Texture2D" uid="uid://cunpirvgim5po" path="res://assets/nebulaset.png" id="6_tefeu"]
 
 [node name="Main" type="Control"]
 layout_mode = 3
@@ -38,3 +39,17 @@ offset_left = 5.0
 offset_top = 980.0
 offset_right = 321.0
 offset_bottom = 1144.0
+
+[node name="ParallaxBackground" type="ParallaxBackground" parent="."]
+
+[node name="ParallaxLayerFront" type="ParallaxLayer" parent="ParallaxBackground"]
+motion_scale = Vector2(5, 5)
+motion_mirroring = Vector2(0, 1152)
+
+[node name="Sprite2D" type="Sprite2D" parent="ParallaxBackground/ParallaxLayerFront"]
+texture = ExtResource("6_tefeu")
+
+[node name="ParallaxLayerBack" type="ParallaxLayer" parent="ParallaxBackground"]
+
+[node name="Sprite2D" type="Sprite2D" parent="ParallaxBackground/ParallaxLayerBack"]
+texture = ExtResource("6_tefeu")

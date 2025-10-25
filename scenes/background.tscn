@@ -1,0 +1,17 @@
+[gd_scene load_steps=4 format=3 uid="uid://dqfnfgx0whxa1"]
+
+[ext_resource type="Shader" uid="uid://p7j02aojr1fg" path="res://background.gdshader" id="1_y0upk"]
+[ext_resource type="Texture2D" uid="uid://b0x2l5gjbncv2" path="res://assets/background_test.png" id="2_jougr"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_cbsqf"]
+shader = ExtResource("1_y0upk")
+shader_parameter/SPEED = 0.5
+
+[node name="background" type="Node2D"]
+
+[node name="TextureRect" type="TextureRect" parent="."]
+material = SubResource("ShaderMaterial_cbsqf")
+offset_right = 655.0
+offset_bottom = 1156.0
+texture = ExtResource("2_jougr")
+stretch_mode = 1

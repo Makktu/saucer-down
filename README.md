@@ -8,6 +8,12 @@ All placeholder graphics for now.
 
 Basic prototype only
 
-Day 2
+Day 2 Friday Oct 24th 2025
 
 Complex interactions of physics. Camera also fiddly.
+
+
+Day 3 Saturday Oct 25th 2025
+
+Added basic scrolling background for testing purposes. Tinkered with physics - 
+no real progress here.

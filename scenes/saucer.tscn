@@ -9,18 +9,17 @@ size = Vector2(111, 114)
 [node name="saucer" type="CharacterBody2D" groups=["saucer"]]
 motion_mode = 1
 script = ExtResource("2_4w5fi")
-gravity = 10.4
-friction = 0.85
+friction = 17.0
 lift_per_spin_speed = 8.0
 hover_spin_threshold = 80.0
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
 texture = ExtResource("1_cs5ib")
 
-[node name="Camera2D" type="Camera2D" parent="Sprite2D"]
-position_smoothing_enabled = true
-rotation_smoothing_enabled = true
-
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 position = Vector2(-0.5, -1)
 shape = SubResource("RectangleShape2D_cs5ib")
+
+[node name="Camera2D" type="Camera2D" parent="."]
+drag_vertical_enabled = true
+drag_vertical_offset = 0.27
