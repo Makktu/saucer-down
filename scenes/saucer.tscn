@@ -23,3 +23,8 @@ shape = SubResource("RectangleShape2D_cs5ib")
 [node name="Camera2D" type="Camera2D" parent="."]
 drag_vertical_enabled = true
 drag_vertical_offset = 0.27
+
+[node name="game_timer" type="Timer" parent="."]
+wait_time = 7.0
+
+[connection signal="timeout" from="game_timer" to="." method="_on_game_timer_timeout"]

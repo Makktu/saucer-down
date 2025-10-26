@@ -17,3 +17,9 @@ Day 3 Saturday Oct 25th 2025
 
 Added basic scrolling background for testing purposes. Tinkered with physics - 
 no real progress here.
+
+
+Day 4 Sunday Oct 26th 2025
+
+Progress - added speed and spin caps and basic
+framework in place for powerups etc.

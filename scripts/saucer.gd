@@ -2,24 +2,26 @@ extends CharacterBody2D
 
 @onready var spin_button : Button = get_tree().get_first_node_in_group("spin_button")
 @onready var thrust_button : Button = get_tree().get_first_node_in_group("thrust_button")
+@onready var game_timer: Timer = $game_timer
 
 # general physics variables
 @export var gravity : float = 100.0
-@export var friction: float = 0.25
+@export var friction: float = 10.0
 
 # all thrust variables
 var is_thrust_pressed: bool = false
-#var thrust_force: float = 2000.0
 var base_thrust_force: float = 100.0
 var thrust_burst: float = 50.0  # Extra thrust per tap
 var last_thrust_press_time: float = 0.0
 var thrust_multiplier: float = 1.0
+var player_speed : float = 0.0
+var max_player_speed : float = 50.0
 var track_thrust : int = 0 # NOTE debug
 
 # all spin variables
 var is_spin_pressed: bool = false
 var spin_speed: float = 0.0
-var max_spin_speed: float = 100.0
+var max_spin_speed: float = 14.0
 var spin_acceleration: float = 40.0
 var base_acceleration: float = 2.0
 var spin_burst: float = 1.5  # Extra spin per tap
@@ -39,6 +41,7 @@ var track_spin : int = 0 # NOTE debug
 var starting_position : Vector2
 
 func _ready() -> void:
+	game_timer.start()
 	starting_position = Vector2(position.x, position.y)
 	# Connect button signals
 	spin_button.button_down.connect(_on_spin_pressed)
@@ -50,32 +53,38 @@ func _ready() -> void:
 func _physics_process(delta: float) -> void:
 	# Decay thrust multiplier over time
 	thrust_multiplier = move_toward(thrust_multiplier, 1.0, 0.5 * delta)
+	
 	# Apply gravity
 	velocity.y += gravity * delta
-	# Apply thrust when button is held
-	if is_thrust_pressed:
-		velocity.y -= (base_thrust_force * thrust_multiplier) * delta
-		
+	
 	# Get lift from spin - faster spin = more lift
-	var spin_lift : float = spin_speed * lift_per_spin_speed
+	var spin_lift: float = spin_speed * lift_per_spin_speed
 	velocity.y -= spin_lift * delta
 	
 	# Check if in hover zone (high spin + light thrust)
-	var is_in_hover_zone : bool = spin_speed >= hover_spin_threshold and is_thrust_pressed
+	var is_in_hover_zone: bool = spin_speed >= hover_spin_threshold and is_thrust_pressed
 	
 	if is_in_hover_zone:
 		# Apply stabilization force to keep velocity near zero
 		if abs(velocity.y) > hover_velocity_tolerance:
-			var stabilization : float = -velocity.y * hover_stabilization_force * delta
+			var stabilization: float = -velocity.y * hover_stabilization_force * delta
 			velocity.y += stabilization
 	else:
 		# Normal thrust
 		if is_thrust_pressed:
 			velocity.y -= (base_thrust_force * thrust_multiplier) * delta
-		
+	
+	# Cap speed AFTER all forces are applied
+	var current_speed: float = velocity.length()
+	if current_speed > max_player_speed:
+		velocity = velocity.normalized() * max_player_speed
+	
 	move_and_slide()
 	
 func _process(delta: float) -> void:
+	
+	if velocity.length() >= max_player_speed - max_player_speed / 10:
+		print("Currently moving at ", velocity.length())
 	# Decay multiplier over time
 	spin_multiplier = move_toward(spin_multiplier, 1.0, 0.5 * delta)
 
@@ -83,6 +92,8 @@ func _process(delta: float) -> void:
 	if Input.is_action_just_released("debug_1"):
 		position = starting_position
 		velocity.y = 0
+	if Input.is_action_just_pressed("debug_var_check"):
+		print("CURRENT SPEED: ", velocity.length(), " // CURRENT MAX_SPEED: ", max_player_speed)
 		
 	if is_spin_pressed:
 		spin_speed += (base_acceleration * spin_multiplier) * delta
@@ -100,6 +111,8 @@ func _process(delta: float) -> void:
 func _on_spin_pressed() -> void:
 	is_spin_pressed = true
 	track_spin += 1
+	if spin_speed >= max_spin_speed:
+		return
 	print("Spin pressed ", track_spin)
 	
 	# Reward rapid pressing
@@ -148,3 +161,10 @@ func _on_thrust_pressed() -> void:
 
 func _on_thrust_released() -> void:
 	is_thrust_pressed = false
+
+
+func _on_game_timer_timeout() -> void:
+	max_player_speed += 50
+	if max_player_speed == 200:
+		max_player_speed += 150
+	game_timer.start()

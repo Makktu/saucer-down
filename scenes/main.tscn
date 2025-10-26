@@ -18,6 +18,7 @@ grow_vertical = 2
 [node name="saucer" parent="." instance=ExtResource("1_o5qli")]
 position = Vector2(147, 316)
 scale = Vector2(0.32166418, 0.40661332)
+friction = 10.0
 
 [node name="game_over_zone" parent="." instance=ExtResource("4_jyhfs")]
 position = Vector2(7, 966)
